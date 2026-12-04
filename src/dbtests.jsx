@@ -11,7 +11,7 @@ function App() {
             <h2>Search For Something!</h2>
 
                 <label for="searchFor">Search ?</label>
-                <input type="search" id="searchFor">
+                <input type="search" id="searchFor" />
                 <button id="userSearch">Search!</button>
 
                 <div id="found">
