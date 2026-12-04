@@ -1,12 +1,13 @@
 # AI
 Don't ai generate everything
 >Dont make us read a ton of slop
+
 Avoid doing massive commits
 >suspect
 
 React is mostly html and css so the website can be designed like normal
 
-Also this statement is a work in progress and I can be wrong about reac
+Also this statement is a work in progress and I can be wrong about react
 > If you read this part then I didn't find anything else out
 > And this all should maybe be removed idk someone else can edit this too
 
