@@ -9,14 +9,18 @@
         And this all should maybe be removed idk someone else can edit this too
 
 # Testing
-To for testing you can do
+For testing you can do
+```bash
     npm run dev
-        This is for the actual webpage if you are doing ui stuff
+```
+This is for the actual webpage if you are doing ui stuff
     node /server/server.js
         This is for testing db stuff in the backend
 
+
+
 # Note
-    Im leaving the stuff below because it was in the vite template and it maybe could be useful ? idk tho.z
+Im leaving the stuff below because it was in the vite template and it maybe could be useful ? idk tho.z
 
 # React + Vite
 
