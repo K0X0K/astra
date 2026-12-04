@@ -37,3 +37,8 @@ console.log("Database setup!")
 
 console.log(__dirname)
 
+// test to make sure db is linked
+app.get('/api/hello', (req, res) => {
+  console.log("HELLO")
+  res.json({ message: "HELLO" })
+})   
