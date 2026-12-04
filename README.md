@@ -1,12 +1,14 @@
 # AI
-    Don't ai generate everything
-        ai tends to make overcomplecated code so I removed astra-basic
-            Also this should be removed later ^
-    React is mostly html and css so the website can be designed like normal
+Don't ai generate everything
+> ai tends to make overcomplecated code so I removed astra-basic
+>> Also this should be removed later ^
 
-    Also this statement is a work in progress and I can be wrong about react
-        If you read this part then I didn't find anything else out
-        And this all should maybe be removed idk someone else can edit this too
+React is mostly html and css so the website can be designed like normal
+
+Also this statement is a work in progress and I can be wrong about react
+> If you read this part then I didn't find anything else out
+> 
+> And this all should maybe be removed idk someone else can edit this too
 
 # Testing
 For testing you can do
@@ -14,8 +16,10 @@ For testing you can do
     npm run dev
 ```
 This is for the actual webpage if you are doing ui stuff
+```bash
     node /server/server.js
-        This is for testing db stuff in the backend
+```
+This is for testing db stuff in the backend
 
 
 
