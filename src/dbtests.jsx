@@ -1,5 +1,6 @@
 import './home.css'
-
+// NOTE
+// This is just for testing and the logic will later be moved into other webpages
 function App() {
   return (
     <>
