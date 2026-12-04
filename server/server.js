@@ -3,10 +3,9 @@ const express = require("express")
 const dbloader = require("better-sqlite3")
 const path = require("path")
 const fs = require("fs")
-const port = 3000;
-
 //basic app stuff HERE
 const app = express()
+const port = 3000;
 
 // KEEP THIS HERE FOR NOW
   // JUST PLACEHOLDER
@@ -35,3 +34,6 @@ const db = dbloader( //can use this for stuff
 db.exec(schema)
 
 console.log("Database setup!")
+
+console.log(__dirname)
+
