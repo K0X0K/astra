@@ -1,30 +1,28 @@
 # AI
 Don't ai generate everything
-> ai tends to make overcomplecated code so I removed astra-basic
->> Also this should be removed later ^
+>Dont make us read a ton of slop
+Avoid doing massive commits
+>suspect
 
 React is mostly html and css so the website can be designed like normal
 
-Also this statement is a work in progress and I can be wrong about react
+Also this statement is a work in progress and I can be wrong about reac
 > If you read this part then I didn't find anything else out
-> 
 > And this all should maybe be removed idk someone else can edit this too
 
 # Testing
-For testing you can do
+For testing UI stuff run this
 ```bash
     npm run dev
 ```
-This is for the actual webpage if you are doing ui stuff
+For testing backend stuff run this
 ```bash
     node /server/server.js
 ```
-This is for testing db stuff in the backend
-
-
+For testing both then both commands need to be ran
 
 # Note
-Im leaving the stuff below because it was in the vite template and it maybe could be useful ? idk tho.z
+Im leaving the stuff below because it was in the vite template and it maybe could be useful ? idk tho
 
 # React + Vite
 
