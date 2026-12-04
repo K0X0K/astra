@@ -1,4 +1,4 @@
-# AI
+# IMPORTANT
 Don't ai generate everything
 >Dont make us read a ton of slop
 
@@ -6,6 +6,8 @@ Avoid doing massive commits
 >suspect
 
 React is mostly html and css so the website can be designed like normal
+>I thought this would be useful for UI design since you can design it like a normal website
+>>I thought react was hard until I learned this idk if its actually helpful
 
 Also this statement is a work in progress and I can be wrong about react
 > If you read this part then I didn't find anything else out
