@@ -1,3 +1,23 @@
+# AI
+    Don't ai generate everything
+        ai tends to make overcomplecated code so I removed astra-basic
+            Also this should be removed later ^
+    React is mostly html and css so the website can be designed like normal
+
+    Also this statement is a work in progress and I can be wrong about react
+        If you read this part then I didn't find anything else out
+        And this all should maybe be removed idk someone else can edit this too
+
+# Testing
+To for testing you can do
+    npm run dev
+        This is for the actual webpage if you are doing ui stuff
+    node /server/server.js
+        This is for testing db stuff in the backend
+
+# Note
+    Im leaving the stuff below because it was in the vite template and it maybe could be useful ? idk tho.z
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
