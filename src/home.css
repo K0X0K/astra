@@ -1,0 +1,30 @@
+nav
+{
+    /* background-color: rgb(1, 52, 110); */
+    /* background-color: rgb(140,135,162); original */
+    background-color: rgb(72,62,76);
+    position: sticky;
+    display: flex;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+
+ul li
+{
+    
+    /* background-color: rgb(1, 52, 110); */
+    list-style: none;
+    display: inline;
+    /* float: left; */
+}
+
+li a
+{
+    /* background-color: rgb(255, 191, 54); original*/
+    background-color: rgb(100,132,191);
+    color: black;
+    text-decoration: none;
+    /* background-color: thistle; */
+    padding: 8px;
+}
