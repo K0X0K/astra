@@ -9,7 +9,7 @@ function App() {
                     <a href="/" class="active">Home</a>
                 </li>
                 <li>
-                    <a href="/two.html">Link 2</a>
+                    <a href="/dbtest.html">db</a>
                 </li>
                 <li>
                     <a href="/three.html">Link 3</a>
