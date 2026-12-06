@@ -14,6 +14,9 @@ function App() {
                 <li>
                     <a href="/three.html">Link 3</a>
                 </li>
+                <li>
+                    <a href="/dashboard.html">Dashboard</a>
+                </li>
             </ul>
         </nav>
 
