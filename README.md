@@ -5,6 +5,12 @@ Don't ai generate everything
 Avoid doing massive commits
 >suspect
 
+To download required packages run
+```bash
+    npm install
+```
+>Do this in the root of the project directory
+
 React is mostly html and css so the website can be designed like normal
 >I thought this would be useful for UI design since you can design it like a normal website
 >>I thought react was hard until I learned this idk if its actually helpful
