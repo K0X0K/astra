@@ -5,12 +5,16 @@
 :root {
   --primary: #1d5fa8;
   --primary-hover: #164a83;
+  --dark-blue: #173b62;
+  --light-blue: #dce9fa;
   --secondary: #eef3fa;
   --background: #f4f5f7;
   --surface: #ffffff;
+  --topbar: #f8f9fb;
   --border: #dddddd;
   --text: #222222;
   --muted: #666666;
+  --radius: 5px;
 }
 
 /* ---------- General page styling ---------- */
@@ -385,7 +389,6 @@ article small { color: #666; }
   border: 1px solid #ddd;
 }
 
-/* ---------- Manifest ---------- */
 
 /* ---------- Manifest ---------- */
 
@@ -563,4 +566,706 @@ article small { color: #666; }
   .order {
     flex-direction: row;
   }
+}
+
+/* Back button at the top-left of the screen */
+.login .back-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 10px 15px;
+    background-color: #1d5fa8;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 100;
+}
+
+/* Back button hover effect */
+.login .back-button:hover {
+    background-color: #164a83;
+}
+
+/* Adjusts the login page for mobile phones */
+@media (max-width: 600px) {
+
+    /* Moves the entire login box down */
+    .login {
+        margin-top: 80px;
+        padding: 24px;
+        box-sizing: border-box;
+    }
+
+    /* Positions the back button above the login box */
+    .login .back-button {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+
+/* ==========================================
+   REDESIGNED MANAGER DASHBOARD
+   ========================================== */
+
+/* ---------- Consistent rounded corners ---------- */
+
+button,
+input,
+select,
+article,
+nav,
+.login,
+.status,
+.filters,
+.driver-sheet,
+.order,
+header button {
+    border-radius: var(--radius);
+}
+
+/* ---------- Main dashboard layout ---------- */
+
+/* Places the sidebar beside the main content */
+.manager-layout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--background);
+}
+
+/* Allows the content to fill the available space */
+.manager-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Removes the original maximum width */
+.manager-layout main.manager {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 24px;
+}
+
+/* ---------- Sidebar ---------- */
+
+/* Main dark blue navigation panel */
+.manager-sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    background: var(--dark-blue);
+    color: white;
+    padding: 15px;
+    transition: width 0.2s ease;
+}
+
+/* Astra OS title and collapse button */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 15px 5px;
+    margin-bottom: 25px;
+}
+
+/* Application title */
+.sidebar-brand h2 {
+    margin: 0;
+    font-size: 24px;
+    color: white;
+}
+
+/* Application description */
+.sidebar-brand p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    color: #c5d5e8;
+}
+
+/* Sidebar collapse and expand button */
+.sidebar-toggle {
+    background: transparent;
+    color: white;
+    border: 1px solid #527292;
+    border-radius: var(--radius);
+    padding: 4px 10px;
+    margin: 0;
+    font-size: 22px;
+}
+
+/* Hover effect for the toggle */
+.sidebar-toggle:hover {
+    background: var(--primary);
+}
+
+/* ---------- Sidebar navigation ---------- */
+
+/* Arranges navigation vertically */
+.manager-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    gap: 8px;
+}
+
+/* Navigation buttons */
+.manager-sidebar nav button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    font-weight: normal;
+    padding: 12px 10px;
+    margin: 0;
+    background: transparent;
+    color: white;
+    border: none;
+    border-left: 4px solid transparent;
+    border-radius: var(--radius);
+}
+
+/* Navigation hover effect */
+.manager-sidebar nav button:hover {
+    background: #24517f;
+    color: white;
+}
+
+/* Highlights the selected page */
+.manager-sidebar nav button.active {
+    background: var(--primary);
+    color: white;
+    border-left: 4px solid #9ec8ff;
+    font-weight: bold;
+}
+
+/* Navigation icon size */
+.manager-sidebar svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* ---------- Logout button ---------- */
+
+.sidebar-logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    background: transparent;
+    color: white;
+    border: none;
+    border-top: 1px solid #527292;
+    border-radius: var(--radius);
+}
+
+.sidebar-logout:hover {
+    background: #24517f;
+    color: white;
+}
+
+/* ---------- Collapsed sidebar ---------- */
+
+/* Reduces the width when collapsed */
+.manager-sidebar.collapsed {
+    width: 70px;
+    padding: 12px;
+}
+
+/* Centers the collapse button */
+.manager-sidebar.collapsed .sidebar-brand {
+    justify-content: center;
+}
+
+/* Centers the icons when labels are hidden */
+.manager-sidebar.collapsed nav button,
+.manager-sidebar.collapsed .sidebar-logout {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+/* ---------- Integrated top bar ---------- */
+
+/* Blends the header into the main background */
+.manager-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--topbar);
+    color: var(--dark-blue);
+    padding: 18px 24px;
+    margin: 0;
+    border: none;
+    border-bottom: 1px solid #dce2ea;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Page title */
+.manager-topbar h2 {
+    font-size: 24px;
+    color: var(--dark-blue);
+    margin: 0;
+}
+
+/* Current date */
+.manager-topbar p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 4px 0 0;
+}
+
+/* User information at the top right */
+.manager-user {
+    text-align: right;
+    border-left: 1px solid #dce2ea;
+    padding-left: 20px;
+}
+
+/* User name */
+.manager-user strong {
+    display: block;
+    color: var(--dark-blue);
+    font-size: 14px;
+}
+
+/* User role */
+.manager-user small {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+/* ---------- Greeting banner ---------- */
+
+.welcome-banner {
+    background: var(--light-blue);
+    border-left: 5px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.welcome-banner h1 {
+    color: var(--dark-blue);
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.welcome-banner p {
+    color: var(--dark-blue);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ---------- Statistics cards ---------- */
+
+/* Displays four cards in one row */
+.manager .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Individual statistics card */
+.manager .stats article {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 12px;
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    color: var(--text);
+}
+
+/* Removes the original colored top borders */
+.manager .stats article:nth-child(n) {
+    border-top: 1px solid var(--border);
+}
+
+/* Statistics numbers */
+.manager .stats strong {
+    color: var(--dark-blue);
+    font-size: 28px;
+    margin: 0 0 5px;
+}
+
+/* Icon background */
+.stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: var(--light-blue);
+    color: var(--primary);
+    border-radius: var(--radius);
+}
+
+/* Missed and partial deliveries */
+.stat-icon.warning {
+    background: #fdeaea;
+    color: #a32020;
+}
+
+/* Completed deliveries */
+.stat-icon.completed {
+    background: #e8f5ec;
+    color: #1e6b33;
+}
+
+/* ---------- Quick Actions ---------- */
+
+.quick-actions {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.quick-actions h2 {
+    color: var(--dark-blue);
+    margin-bottom: 15px;
+}
+
+/* Displays the four quick action buttons */
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Individual quick action button */
+.quick-actions-grid button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 18px 8px;
+    background: var(--secondary);
+    color: var(--primary);
+    border: 1px solid var(--light-blue);
+    border-radius: var(--radius);
+}
+
+.quick-actions-grid button:hover {
+    background: var(--light-blue);
+}
+
+/* ---------- Delivery Overview ---------- */
+
+.delivery-overview {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.delivery-overview h2 {
+    color: var(--dark-blue);
+}
+
+/* Keeps the existing filters inside the overview */
+.delivery-overview .filters {
+    border: none;
+    padding: 0 0 15px;
+    margin: 15px 0 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+}
+
+/* Displays deliveries as simple rows */
+.delivery-overview article {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 16px 0;
+    margin: 0;
+}
+
+.delivery-overview article:last-child {
+    border-bottom: none;
+}
+
+/* Blue pending status */
+.manager .status.Pending {
+    color: var(--primary);
+    background: var(--light-blue);
+    border-color: var(--primary);
+}
+
+/* ---------- Tablet layout ---------- */
+
+@media screen and (max-width: 1100px) {
+    .manager .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Mobile layout ---------- */
+
+@media screen and (max-width: 700px) {
+
+    .manager-sidebar {
+        width: 160px;
+        padding: 8px;
+    }
+
+    .manager-sidebar.collapsed {
+        width: 60px;
+        padding: 8px;
+    }
+
+    .sidebar-brand {
+        flex-wrap: wrap;
+    }
+
+    .sidebar-brand h2 {
+        font-size: 20px;
+    }
+
+    .manager-sidebar nav button {
+        font-size: 12px;
+        gap: 6px;
+        flex: none;
+    }
+
+    .manager-layout main.manager {
+        padding: 12px;
+    }
+
+    .manager-topbar {
+        padding: 12px;
+    }
+
+    .manager-topbar h2 {
+        font-size: 20px;
+    }
+
+    .manager-user {
+        padding-left: 10px;
+    }
+
+    .manager .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-actions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .welcome-banner {
+        padding: 18px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 24px;
+    }
+
+    .delivery-overview {
+        padding: 12px;
+    }
+}
+
+/* ---------- Manifest printing ---------- */
+
+@media print {
+
+    .manager-sidebar,
+    .manager-topbar,
+    .welcome-banner,
+    .quick-actions {
+        display: none;
+    }
+
+    .manager-layout {
+        display: block;
+        background: white;
+    }
+
+    .manager-layout main.manager {
+        padding: 0;
+        max-width: 100%;
+    }
+}
+/* Display all five statistics in one row */
+.manager .stats {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* Total deliveries */
+.manager .stats article:nth-child(1) {
+    background-color: #eef4fc;
+    border-top: 4px solid #1d5fa8;
+    color: #1d5fa8;
+}
+
+/* Delivered */
+.manager .stats article:nth-child(2) {
+    background-color: #edf7ef;
+    border-top: 4px solid #27834f;
+    color: #27834f;
+}
+
+/* Pending deliveries */
+.manager .stats article:nth-child(3) {
+    background-color: #fff8e6;
+    border-top: 4px solid #b58119;
+    color: #b58119;
+}
+
+/* Partial deliveries */
+.manager .stats article:nth-child(4) {
+    background-color: #fff2e7;
+    border-top: 4px solid #c26b24;
+    color: #c26b24;
+}
+
+/* Missed deliveries */
+.manager .stats article:nth-child(5) {
+    background-color: #fceeee;
+    border-top: 4px solid #bf4141;
+    color: #bf4141;
+}
+
+/* Match the number color with the card color */
+.manager .stats article strong {
+    color: inherit;
+}
+
+/* Adjust statistics for smaller screens */
+@media (max-width: 1100px) {
+    .manager .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .manager .stats {
+        grid-template-columns: 1fr;
+    }
+}
+/* Center the statistics label and number vertically */
+.manager .stats article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+}
+
+/* Statistics number */
+.manager .stats article strong {
+    display: block;
+    font-size: 32px;
+    color: inherit;
+    margin: 0;
+}
+
+/* ---------- Driver Statistics Colors ---------- */
+
+/* Total deliveries - Blue */
+.driver .stats article:nth-child(1) {
+    background-color: #eef4fc;
+    border-top: 4px solid #1d5fa8;
+    color: #1d5fa8;
+}
+
+/* Delivered - Green */
+.driver .stats article:nth-child(2) {
+    background-color: #edf7ef;
+    border-top: 4px solid #27834f;
+    color: #27834f;
+}
+
+/* Pending - Yellow */
+.driver .stats article:nth-child(3) {
+    background-color: #fff8e6;
+    border-top: 4px solid #b58119;
+    color: #b58119;
+}
+
+/* Partial - Orange */
+.driver .stats article:nth-child(4) {
+    background-color: #fff2e7;
+    border-top: 4px solid #c26b24;
+    color: #c26b24;
+}
+
+/* Missed - Red */
+.driver .stats article:nth-child(5) {
+    background-color: #fceeee;
+    border-top: 4px solid #bf4141;
+    color: #bf4141;
+}
+
+/* Match the number color with the card color */
+.driver .stats article strong {
+    color: inherit;
+}
+
+/* ---------- Driver Top Bar ---------- */
+
+/* Align driver information and logout button */
+/* Spacing between driver information and logout */
+.driver-user-area {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding-right: 20px;
+}
+
+/* Give the logout button more space */
+.driver-topbar button {
+    padding: 10px 20px;
+}
+
+/* Keep the logout button consistent with Astra colors */
+.driver-topbar button {
+    background-color: var(--primary);
+    color: white;
+    border-radius: 5px;
+}
+
+/* Adjust the driver top bar for mobile screens */
+@media (max-width: 700px) {
+    .driver-topbar {
+        padding: 12px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .driver-topbar h2 {
+        font-size: 20px;
+    }
+
+    .driver-topbar p {
+        font-size: 12px;
+    }
+
+    .driver-user-area {
+    gap: 15px;
+    padding-right: 5px;
+    }
 }
