@@ -20,6 +20,32 @@
         <h1>IN DBTEST!</h1>
         <a href="/" class="active">TAKE ME BACK</a>
 
+        <!-- I dont think div is needed but imma keep it -->
+        <div>
+            <form id="addform" method="POST" action="/submit">
+                <label for="order">order</label>
+                <input type="text" id="order" name="order" placeholder="order..." required>
+                <input type="submit" value="submit">
+            </form>
+
+            <script>
+                document.getElementById('addform').addEventListener('submit', async (e) => {
+                    //e is event which is a naming convention
+                    e.preventDefault(); //prevents site from reloading
+                    const data = Object.fromEntries(new FormData(e.target));
+                    //its going to wait for a res.json()
+                    await fetch('/api/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    //clears the input after res.json()
+                    e.target.reset();
+                });
+            </script>
+
+        </div>
+
         <div>
             <h2>Search For Something!</h2>
 
@@ -33,7 +59,7 @@
                     <p id="foundExtra"></p>
                 </div>
 
-            </div>
+        </div>
 
         <script src="" async defer></script>
     </body>

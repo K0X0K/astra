@@ -37,8 +37,28 @@ console.log("Database setup!")
 
 console.log(__dirname)
 
+//FROM HERE WE DO API STUFF
+  // /api is convention thats why its there
+    //  /NAME is also convetion and is like a function name or more like an address
+    //this is just my understanding
+
+// req is request
+// res is responce
+
 // test to make sure db is linked
 app.get('/api/hello', (req, res) => {
   console.log("HELLO")
   res.json({ message: "HELLO" })
-})   
+})
+// test function call with this 
+//  fetch('/api/hello').then(r => r.json()).then(console.log)
+
+app.get('/api/users', (req, res) => {
+  const orders = db.prepare('SELECT * FROM orders').all();
+  res.json(orders);
+})
+
+app.post('/api/submit', (req, res) => {
+  console.log("SUBMITED")
+  res.json();
+})
