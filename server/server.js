@@ -7,11 +7,13 @@ const fs = require("fs")
 const app = express()
 const port = 3000;
 
+app.use(express.json())
+
 // KEEP THIS HERE FOR NOW
   // JUST PLACEHOLDER
-app.get('/', (req, res) => {
-  res.send('Hello World!');
-});
+// app.get('/', (req, res) => {
+//   res.send('Hello World!');
+// });
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
@@ -59,6 +61,15 @@ app.get('/api/users', (req, res) => {
 })
 
 app.post('/api/submit', (req, res) => {
-  console.log("SUBMITED")
-  res.json();
+  const { order_id } = req.body;
+  try{
+    db.prepare('INSERT INTO orders (order_id) VALUES(?)').run(order_id);
+    // console.log(order_id);
+    res.json({order_id, message: 'added'});
+  }
+  catch (err){
+    res.status(404).json({error: "order already exists"})
+  }
+
+  // res.json();
 })
