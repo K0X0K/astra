@@ -14,10 +14,13 @@ function App() {
                 <li>
                     <a href="/three.html">Link 3</a>
                 </li>
+                <li>
+                    <a href="/dashboard.html">Dashboard</a>
+                </li>
             </ul>
         </nav>
 
-        <h1>Astra</h1>
+        <h1>Hello</h1>
         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit pariatur nobis, nam quis reiciendis praesentium eius? Hic harum provident voluptates a excepturi id facere sit iure ea? Tenetur, voluptas dolorum.</p>
 
     </>
