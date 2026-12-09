@@ -55,7 +55,7 @@ app.get('/api/hello', (req, res) => {
 // test function call with this 
 //  fetch('/api/hello').then(r => r.json()).then(console.log)
 
-app.get('/api/users', (req, res) => {
+app.get('/api/all', (req, res) => {
   const orders = db.prepare('SELECT * FROM orders').all();
   res.json(orders);
 })
@@ -83,4 +83,10 @@ app.post('/api/submit', (req, res) => {
   } catch (err) {
     res.status(409).json({ error: 'order already exists' });
   }
-});   
+});
+
+app.post('/api/driver', (req, res) => {
+  const { driver } = req.body;
+  const orders = db.prepare('SELECT * FROM orders WHERE driver = ?').all(driver);
+  res.json(orders);
+});

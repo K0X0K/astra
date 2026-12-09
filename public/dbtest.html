@@ -33,7 +33,7 @@
                 <label for="delivery_date">delivery_date</label>
                 <input type="text" id="delivery_date" name="delivery_date" placeholder="delivery_date..." required>
                 <br>
-                <label for="driver">description</label>
+                <label for="driver">driver</label>
                 <input type="text" id="driver" name="driver" placeholder="driver..." required>
                 <br>
                 <input type="submit" value="submit">
@@ -71,7 +71,28 @@
         </div>
 
         <div>
-            <!-- this will be for displaying stuff -->
+            <form id="driverForm">
+            <input type="text" name="driver" placeholder="driver name" required>
+            <input type="submit" value="lookup">
+            </form>
+            <ul id="results"></ul>
+        
+            <script>
+                document.getElementById('driverForm').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const data = Object.fromEntries(new FormData(e.target));
+                    const res = await fetch('/api/driver', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    const orders = await res.json();
+                    document.getElementById('results').innerHTML =
+                    orders.map(o => `<li>${o.customer} — ${o.order_description} (${o.delivery_date})</li>`).join('');
+                    e.target.reset();
+                });   
+            </script>
+        
         </div>
 
         <script src="" async defer></script>
