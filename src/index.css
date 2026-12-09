@@ -1,4 +1,5 @@
-
+/* THIS FILE SETS THE BASIC UNIVERSAL STYLING AND App.css will build ontop of it
+      It might be optional and every webpage can have its own style but idk */
 :root {
   --text: #6b6375;
   --text-h: #08060d;
