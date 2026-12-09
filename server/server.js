@@ -60,16 +60,27 @@ app.get('/api/users', (req, res) => {
   res.json(orders);
 })
 
-app.post('/api/submit', (req, res) => {
-  const { order_id } = req.body;
-  try{
-    db.prepare('INSERT INTO orders (order_id) VALUES(?)').run(order_id);
-    // console.log(order_id);
-    res.json({order_id, message: 'added'});
-  }
-  catch (err){
-    res.status(404).json({error: "order already exists"})
-  }
+// app.post('/api/submit', (req, res) => {
+//   const { order_id } = req.body;
+//   try{
+//     db.prepare('INSERT INTO orders (order_id) VALUES(?)').run(order_id);
+//     console.log(order_id);
+//     res.json({order_id, message: 'added'});
+//   }
+//   catch (err){
+//     res.status(404).json({error: "order already exists"})
+//   }
 
-  // res.json();
-})
+//   // res.json();
+// })
+
+app.post('/api/submit', (req, res) => {
+  const { customer, order_description, delivery_date, driver } = req.body;
+  try {
+    db.prepare('INSERT INTO orders (customer, order_description, delivery_date, driver) VALUES (?, ?, ?, ?)').run(customer, order_description, delivery_date, driver);
+    console.log("ORDER ADDED")
+    res.json({ customer, order_description, delivery_date, driver, message: 'added' });
+  } catch (err) {
+    res.status(409).json({ error: 'order already exists' });
+  }
+});   
