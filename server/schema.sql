@@ -2,6 +2,9 @@
 DROP TABLE IF EXISTS orders;
 CREATE TABLE orders
 (
-    order_id TEXT NOT NULL UNIQUE --just one test field for now
-    
+    order_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    customer TEXT,
+    order_description TEXT,
+    delivery_date TEXT NOT NULL,
+    driver TEXT NOT NULL
 );
