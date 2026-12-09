@@ -20,20 +20,80 @@
         <h1>IN DBTEST!</h1>
         <a href="/" class="active">TAKE ME BACK</a>
 
+        <!-- I dont think div is needed but imma keep it -->
+        <div>
+            <!-- NOT USED method="POST" action="/api/submit" -->
+            <form id="addform">
+                <label for="customer">customer</label>
+                <input type="text" id="customer" name="customer" placeholder="customer..." required>
+                <br>
+                <label for="order_description">description</label>
+                <input type="text" id="order_description" name="order_description" placeholder="description..." required>
+                <br>
+                <label for="delivery_date">delivery_date</label>
+                <input type="text" id="delivery_date" name="delivery_date" placeholder="delivery_date..." required>
+                <br>
+                <label for="driver">driver</label>
+                <input type="text" id="driver" name="driver" placeholder="driver..." required>
+                <br>
+                <input type="submit" value="submit">
+            </form>
+
+            <script>
+                document.getElementById('addform').addEventListener('submit', async (e) => {
+                    //e is event which is a naming convention
+                    e.preventDefault(); //prevents site from reloading
+                    const data = Object.fromEntries(new FormData(e.target));
+                    //its going to wait for a res.json()
+                    await fetch('/api/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    //clears the input after res.json()
+                    e.target.reset();
+                });
+            </script>
+
+        </div>
+
         <div>
             <h2>Search For Something!</h2>
 
                 <label for="searchFor">Search ?</label>
                 <input type="search" id="searchFor" />
-                <button id="userSearch">Search!</button>
+                <button id="orderSearch">Search!</button>
 
                 <div id="found">
                     <h3 id="foundOrder"></h3>
-                    <h4 id="foundItems"></h4>
-                    <p id="foundExtra"></p>
                 </div>
 
-            </div>
+        </div>
+
+        <div>
+            <form id="driverForm">
+            <input type="text" name="driver" placeholder="driver name" required>
+            <input type="submit" value="lookup">
+            </form>
+            <ul id="results"></ul>
+        
+            <script>
+                document.getElementById('driverForm').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const data = Object.fromEntries(new FormData(e.target));
+                    const res = await fetch('/api/driver', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    const orders = await res.json();
+                    document.getElementById('results').innerHTML =
+                    orders.map(o => `<li>${o.customer} — ${o.order_description} (${o.delivery_date})</li>`).join('');
+                    e.target.reset();
+                });   
+            </script>
+        
+        </div>
 
         <script src="" async defer></script>
     </body>
