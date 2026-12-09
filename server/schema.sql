@@ -2,8 +2,9 @@
 DROP TABLE IF EXISTS orders;
 CREATE TABLE orders
 (
-    username text NOT NULL UNIQUE,
-    comment TEXT,
-    Stuff TEXT,
-    more stuff TEXT
+    order_id INTEGER PRIMARY KEY, --AUTOINCREMENT, --AUTOINCREMNET MIGHT NOT BE NEEDED
+    customer TEXT,
+    order_description TEXT,
+    delivery_date TEXT NOT NULL,
+    driver TEXT NOT NULL
 );
