@@ -1,30 +1,349 @@
-nav
-{
-    /* background-color: rgb(1, 52, 110); */
-    /* background-color: rgb(140,135,162); original */
-    background-color: rgb(72,62,76);
-    position: sticky;
+/* Main colors based on the existing Astra design */
+:root {
+    --primary: #1d5fa8;
+    --dark-blue: #173b62;
+    --background: #f4f5f7;
+    --white: #ffffff;
+    --text: #222222;
+}
+
+/* Removes the original template's width restriction */
+#root {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border: none;
+    text-align: left;
+}
+
+/* General homepage layout */
+.home-page {
+    min-height: 100vh;
     display: flex;
-    top: 0;
-    left: 0;
-    right: 0;
+    flex-direction: column;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-ul li
-{
-    
-    /* background-color: rgb(1, 52, 110); */
-    list-style: none;
-    display: inline;
-    /* float: left; */
+/* Main header containing the application name */
+.home-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px 30px;
+    background: var(--dark-blue);
+    color: white;
 }
 
-li a
-{
-    /* background-color: rgb(255, 191, 54); original*/
-    background-color: rgb(100,132,191);
-    color: black;
+.home-header h2 {
+    color: white;
+    font-size: 26px;
+    margin: 0;
+}
+
+.home-header span {
+    font-size: 14px;
+}
+
+/* Navigation bar below the main header */
+.home-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 12px 30px;
+    background: var(--primary);
+}
+
+/* Links to the existing pages */
+.home-nav a {
+    color: white;
     text-decoration: none;
-    /* background-color: thistle; */
-    padding: 8px;
+    font-size: 14px;
+}
+
+.home-nav a:hover {
+    text-decoration: underline;
+}
+
+.home-nav a.active {
+    font-weight: bold;
+}
+
+/* Main area of the homepage */
+.home-content {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* Welcome section layout */
+.welcome-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: white;
+    padding: 30px;
+    border: 1px solid #dddddd;
+    margin-bottom: 20px;
+}
+
+/* Main heading */
+.welcome-section h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 78px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--dark-blue);
+    text-transform: uppercase;
+    margin: 0 0 12px;
+}
+
+/* Description below the heading */
+.welcome-section p {
+    color: #666666;
+    font-size: 16px;
+}
+
+/* Left side containing the text */
+.welcome-text {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Right side containing the picture */
+.delivery-image {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Controls the picture size */
+.delivery-image img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    display: block;
+    border-radius: 5px;
+}
+
+/* Existing dashboard button */
+.dashboard-button {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 12px 22px;
+    margin-top: 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Button that opens the existing dashboard */
+.dashboard-button {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 12px 22px;
+    margin-top: 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.dashboard-button:hover {
+    background: var(--dark-blue);
+}
+
+/* Main section containing the features */
+.features-section {
+    background: var(--white);
+    padding: 40px 25px;
+    margin-bottom: 20px;
+}
+
+/* Heading above the feature cards */
+.features-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.features-heading h2 {
+    color: var(--dark-blue);
+    font-size: 32px;
+    margin: 0 0 12px;
+}
+
+.features-heading p {
+    color: #666666;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Places the three cards next to each other */
+.home-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Design of each individual card */
+.feature-card {
+    background: var(--background);
+    padding: 35px 20px;
+    text-align: center;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+/* Slight movement when hovering over a card */
+.feature-card:hover {
+    background: #e4edf7;
+    transform: translateY(-4px);
+}
+
+/* Circle containing the feature icon */
+.feature-icon {
+    width: 100px;
+    height: 100px;
+    background: #e4edf7;
+    color: var(--primary);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 20px;
+}
+
+/* Feature card headings */
+.feature-card h2 {
+    color: var(--dark-blue);
+    font-size: 22px;
+    margin: 0 0 12px;
+}
+
+/* Feature card descriptions */
+.feature-card p {
+    color: #666666;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* About Us section */
+.about-section {
+    background: #e4edf7;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* About Us heading */
+.about-section h2 {
+    color: var(--dark-blue);
+    font-size: 26px;
+    margin: 0 0 10px;
+}
+
+/* About Us description */
+.about-section p {
+    color: #666666;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* Footer at the bottom of the page */
+.home-footer {
+    background: var(--dark-blue);
+    color: white;
+    padding: 16px;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* Adjusts the homepage for smaller screens */
+@media (max-width: 600px) {
+    .home-header {
+        padding: 16px;
+    }
+
+    .home-nav {
+        padding: 12px 16px;
+        gap: 16px;
+    }
+
+    .home-content {
+        padding: 12px;
+    }
+
+    .welcome-section {
+        padding: 20px;
+    }
+
+    /* Main delivery management heading */
+    .welcome-section h1 {
+    color: var(--dark-blue);
+    font-size: 68px;
+    font-weight: 900;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+    }
+
+    
+}
+
+/* Adjusts heading for smaller desktop screens */
+@media (max-width: 1100px) {
+    .welcome-section h1 {
+        font-size: 44px;
+    }
+}
+
+/* Adjusts layout for mobile devices */
+@media (max-width: 600px) {
+    .welcome-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .welcome-section h1 {
+        font-size: 32px;
+    }
+
+    .delivery-image {
+        justify-content: center;
+    }
+}
+
+/* Adjusts feature cards for smaller screens */
+@media (max-width: 768px) {
+
+    .home-features {
+        grid-template-columns: 1fr;
+    }
+
+    .features-section {
+        padding: 25px 15px;
+    }
+
+    .features-heading h2 {
+        font-size: 26px;
+    }
+
+    .feature-card {
+        padding: 25px 15px;
+    }
 }
