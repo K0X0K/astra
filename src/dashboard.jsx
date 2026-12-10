@@ -19,6 +19,7 @@ function Dashboard() {
     const [returns, setReturns] = useState([]);
     const [msg, setMessage] = useState('');
     const [filter, setFilter] = useState('All');
+    const [driverFilter, setDriverFilter] = useState('All'); // show one driver or all
     // The dashboard and manifest share one date
     const today = new Date().toLocaleDateString('en-CA');
     const [date, setDate] = useState(today);
@@ -154,14 +155,16 @@ function Dashboard() {
 
     const dayStops = stops.filter(s => !date || s.date === date);
     // The list on the dashboard also uses the status filter.
-    const shown = dayStops.filter(s => filter === 'All' || s.status === filter);
+    let shown = dayStops.filter(s => filter === 'All' || s.status === filter);
+    if (driverFilter !== 'All') shown = shown.filter(s => s.driver == driverFilter);
+
    
     function groupByStore(list) {
         const groups = [];
         list.forEach(s => {
             let group = groups.find(g => g.customer === s.customer);
             if (!group) {
-                group = { customer: s.customer, customerName: s.customerName, address: s.address, orders: [] };
+                group = { customer: s.customer, customerName: s.customerName, address: s.address, stop: s.stop, orders: [] };
                 groups.push(group);
             }
             group.orders.push(s);
@@ -208,6 +211,10 @@ function Dashboard() {
             {x}
             </option>)}
         </select>
+        {manager && <select value={driverFilter} onChange={e => setDriverFilter(e.target.value)}>
+        <option value="All">All drivers</option>
+        {users.filter(u => u.role === 'driver').map(u => <option key={u.id} value={u.id}>{u.name}</option>)}
+        </select>}
         <input type="date" value={date} onChange={e => setDate(e.target.value)}/>
         <button onClick={() => { setDate(today); setFilter('All'); }}>Back to today</button>
         <button onClick={() => load()}>Refresh</button>
@@ -215,7 +222,7 @@ function Dashboard() {
         </div>
             {shown.map(s => <article key={s.id} id={'stop-' + s.id}>
             <div className="line">
-            <b>#{s.id} · {s.customerName}
+            <b>Stop {s.stop} · #{s.id} · {s.customerName}
             </b>
             <span className={'status ' + s.status}>
             {s.status}
@@ -254,6 +261,7 @@ function Dashboard() {
         <h1>Create delivery</h1>
         <form onSubmit={e => submit(e, '/stops')}>
         {choices('customer', 'Customer', customers)}{field('description', 'Order description')}{field('date', 'Delivery date', 'date')}{choices('driver', 'Assigned driver', users.filter(u => u.role === 'driver'))}
+        <label>Stop number (leave empty to put it last)<input name="stop" type="number" min="1"/></label>
         <button>Create delivery</button>
         </form>
         </article>}
@@ -302,7 +310,7 @@ function Dashboard() {
                 </h2>
                 <p>{groups.length} stops · {orderCount} orders</p>
                     {groups.map((g, i) => <div className="manifest" key={g.customer}>
-                    <b>Stop {i + 1}: {g.customerName}
+                    <b>Stop {g.stop}: {g.customerName}
                     </b>
                     <p>
                     {g.address}
