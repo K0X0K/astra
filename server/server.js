@@ -250,6 +250,8 @@ app.post('/api/returns', (req, res) => {
   if (!user) return res.status(401).json({ error: 'Please log in' })
   const { stop, item, quantity, reason } = req.body
 
+  const order = db.prepare('SELECT * FROM orders WHERE order_id = ?').get(stop);
+
   if (!['Delivered', 'Partial'].includes(order.status)){
     return reason.status(400).json({error: "Returns can only be submitted for delivered orders"})
   }
