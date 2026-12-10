@@ -127,7 +127,7 @@ app.post('/api/login', (req, res) => {
   }
   const token = crypto.randomUUID()
   logins[token] = { id: user.user_id, name: user.name, role: user.role }
-  res.json({ token, name: user.name, role: user.role })
+  res.json({ token, id: user.user_id, name: user.name, role: user.role })
 })
 
 // finds who is logged in from the Authorization header
@@ -237,7 +237,7 @@ app.get('/api/stops/:id/photo', (req, res) => {
 app.get('/api/returns', (req, res) => {
   const user = getUser(req)
   if (!user) return res.status(401).json({ error: 'Please log in' })
-  const returns = db.prepare(`SELECT returns.return_id AS id, returns.order_id AS stop, customers.name AS customerName,
+  const returns = db.prepare(`SELECT returns.return_id AS id, returns.order_id AS stop, customers.name AS customerName, orders.delivery_date AS date,
       returns.item, returns.quantity, returns.reason, returns.status
     FROM returns
     JOIN orders ON orders.order_id = returns.order_id
@@ -249,6 +249,11 @@ app.post('/api/returns', (req, res) => {
   const user = getUser(req)
   if (!user) return res.status(401).json({ error: 'Please log in' })
   const { stop, item, quantity, reason } = req.body
+
+  if (!['Delivered', 'Partial'].includes(order.status)){
+    return reason.status(400).json({error: "Returns can only be submitted for delivered orders"})
+  }
+
   db.prepare('INSERT INTO returns (order_id, item, quantity, reason) VALUES (?, ?, ?, ?)').run(stop, item, quantity, reason)
   res.json({ ok: true })
 })

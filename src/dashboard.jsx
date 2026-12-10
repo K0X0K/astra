@@ -105,14 +105,19 @@ function Dashboard() {
         return siteAddress + '/dashboard.html?stop=' + s.id + '&token=' + encodeURIComponent(s.token);
     }
     // Use this when a form needs to save something.
-    async function submit(e, path, method = 'POST', extra = {}) { e.preventDefault(); try {
-        await api(path, method, { ...Object.fromEntries(new FormData(e.currentTarget)), ...extra });
-        setMessage('Saved successfully');
-        setSelected(null);
-        await load();
-    }
-    catch (e) {
-        setMessage(e.message);
+    async function submit(e, path, method = 'POST', extra = {}) { 
+        e.preventDefault(); 
+        const form = e.currentTarget;
+        try {
+            await api(path, method, { ...Object.fromEntries(new FormData(e.currentTarget)), ...extra });
+
+            form.reset();
+            setMessage('Saved successfully');
+            setSelected(null);
+            await load();
+        }
+        catch (e) {
+            setMessage(e.message);
     } }
     // Make an input box so I do not have to repeat the same code.
     function field(name, label, type = 'text', props = {}) {
@@ -173,6 +178,7 @@ function Dashboard() {
     }
     // Only print drivers who have deliveries on the chosen day.
     const driversToday = users.filter(u => u.role === 'driver' && dayStops.some(s => s.driver === u.id));
+    const driverManifest = groupByStore(dayStops.filter(s => s.driver === session.id));
     return <>
     <header>
     <h2>Astra OS</h2>
@@ -184,7 +190,7 @@ function Dashboard() {
     {/* The class lets the CSS make the driver screen bigger for phones. */}
     <main className={manager ? 'manager' : 'driver'}>
     <nav>
-        {(manager ? ['Dashboard', 'Create Delivery', 'Customers', 'Accounts', 'Manifest', 'Returns'] : ['Dashboard', 'Returns']).map(p => <button className={page === p ? 'active' : ''} key={p} onClick={() => { setPage(p); setMessage(''); setSelected(null); }}>
+        {(manager ? ['Dashboard', 'Create Delivery', 'Customers', 'Accounts', 'Manifest', 'Returns'] : ['Dashboard', 'Manifest', 'Returns']).map(p => <button className={page === p ? 'active' : ''} key={p} onClick={() => { setPage(p); setMessage(''); setSelected(null); }}>
         {p}
         </button>)}
     </nav>
@@ -332,12 +338,73 @@ function Dashboard() {
                 </article>;
             })}
         </>}
+    {/* Driver's personal Manifest*/}
+        {page === 'Manifest' && !manager && <>
+            <h1>Daily manifest</h1>
+
+            <label>
+                Delivery date
+                <input
+                    type="date"
+                    value={date}
+                    onChange={e => setDate(e.target.value)}
+                />
+            </label>
+
+            <button onClick={() => window.print()}>Print manifest</button>
+
+            <p className="hint qr-note">
+                QR codes open <b>{siteAddress}</b>. The driver's phone must be on the same Wi-Fi as this computer.
+            </p>
+
+            {!date && <p>Select a date to generate the manifest.</p>}
+
+            {date && !driverManifest.length &&
+                <p>No deliveries for this date.</p>
+            }
+
+            {date && driverManifest.length > 0 && (
+                <article className="driver-sheet">
+                    <h2>{session.name} · {date}</h2>
+
+                    <p>
+                        {driverManifest.length} stops · {
+                            driverManifest.reduce((total, g) => total + g.orders.length, 0)
+                        } orders
+                    </p>
+
+                    {driverManifest.map((g, i) => (
+                        <div className="manifest" key={g.customer}>
+                            <b>Stop {g.orders[0].stop}: {g.customerName}</b>
+
+                            <p>{g.address}</p>
+
+                            {g.orders.map(s => (
+                                <div className="order" key={s.id}>
+                                    <QRCodeSVG
+                                        value={deliveryLink(s)}
+                                        size={110}
+                                    />
+
+                                    <div>
+                                        <b>Order #{s.id}</b>
+                                        <p>{s.description}</p>
+                                        <small className="token">{s.token}</small>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    ))}
+                </article>
+            )}
+        </>}
+    
     {/* Drivers submit returns and managers review them. */}
         {page === 'Returns' && <>
         <h1>Returns</h1>
             {!manager && <article>
             <form onSubmit={e => submit(e, '/returns')}>
-            {choices('stop', 'Delivery', stops.map(s => ({ id: s.id, name: s.customerName + ' #' + s.id })))}{field('item', 'Returned item')}{field('quantity', 'Quantity', 'number', { min: 1, step: 1 })}{field('reason', 'Reason')}
+            {choices('stop', 'Delivery', stops.filter(s => s.status === 'Delivered' || s.status === 'Partial').map(s => ({ id: s.id, name: s.customerName + ' #' + s.id })))}{field('item', 'Returned item')}{field('quantity', 'Quantity', 'number', { min: 1, step: 1 })}{field('reason', 'Reason')}
             <button>Submit return</button>
             </form>
             </article>}{returns.map(r => <article key={r.id}>
@@ -345,7 +412,7 @@ function Dashboard() {
             {r.item} × {r.quantity}
             </b>
             <p>
-            {r.customerName} · {r.reason} · {r.status}
+            {r.customerName} · Delivery Date: {r.date} · {r.reason} · {r.status}
             </p>
                 {manager && r.status === 'Pending' && ['Approved', 'Rejected'].map(status => <button key={status} onClick={async () => { try {
                         await api('/returns/' + r.id, 'PATCH', { status });
