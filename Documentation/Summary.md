@@ -1,9 +1,9 @@
 # Lessons Learned
-
+Martina - I learned how to create responsive interfaces, test and debug applications, use GitHub, and collaborate with a development team.
 
 
 # Technical Decisions & Rationale
-
+Martina -  We used React, JSX, and CSS to create an interactive, mobile-friendly interface and a mock server to test the frontend while the backend was being developed.
 
 
 # Summary of Contibution
