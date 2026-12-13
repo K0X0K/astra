@@ -8,6 +8,7 @@ Martina -  We used React, JSX, and CSS to create an interactive, mobile-friendly
 
 # Summary of Contibution
 Martina - UI Design
+
 My contribution to Astra OS focused on improving and testing the user interface. I redesigned the homepage, login page, and dashbaord using CSS and JSX. I conducted manual testing to check navigation, visual consistency, responsiveness, and usability. I also ran production builds to check for compilation errors. Overall, my goal was to improve the user experience while maintaining the application's existing functionality
 
 Ethan - Database & Backend Development
