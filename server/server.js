@@ -11,21 +11,18 @@ const port = 3000;
 // limit is bigger now
 app.use(express.json({ limit: '10mb' }))
 
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`);
-});
-
-
-
-
 const schema = fs.readFileSync(
     path.resolve(__dirname, "./schema.sql"),
     "utf8" //like better ascii and is backwards compatible
 )
 
 //initialize db
+const dbPath = process.env.NODE_ENV === 'test'
+    ? "./test_database.db"
+    : "./database.db";
+
 const db = dbloader( 
-    path.resolve(__dirname, "./database.db")
+    path.resolve(__dirname, dbPath)
 )
 
 //execute schema
@@ -267,3 +264,13 @@ app.patch('/api/returns/:id', (req, res) => {
   db.prepare('UPDATE returns SET status = ? WHERE return_id = ?').run(req.body.status, req.params.id)
   res.json({ ok: true })
 })
+
+//Only start the server when running the application normally
+if (require.main === module){
+  app.listen(port, () => {
+    console.log(`Example app listening on port ${port}`);
+  });
+}
+
+//Allow automated test to access the application and Database
+module.exports = {app, db};
