@@ -5,8 +5,10 @@ To download required packages run
 ```
 ## Log in information
 >if you know this add it
->username
->Password
+```bash
+    Username
+    Password
+```
 >Do this in the root of the project directory
 
 # Testing
