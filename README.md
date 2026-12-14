@@ -1,23 +1,13 @@
 # IMPORTANT
-Don't ai generate everything
->It makes some overcomplicated code and might not fit in
-
-Avoid doing massive commits
->suspect
-
 To download required packages run
 ```bash
     npm install
 ```
+## Log in information
+>if you know this add it
+>username
+>Password
 >Do this in the root of the project directory
-
-React is mostly html and css so the website can be designed like normal
->I thought this would be useful for UI design since you can design it like a normal website
->>I thought react was hard until I learned this idk if its actually helpful
-
-Also this statement is a work in progress and I can be wrong about react
-> If you read this part then I didn't find anything else out
->> And this all should maybe be removed idk someone else can edit this too
 
 # Testing
 For testing UI stuff run this
@@ -30,8 +20,6 @@ For testing backend stuff run this
 ```
 For testing both then both commands need to be ran
 
-# Note
-Im leaving the stuff below because it was in the vite template and it maybe could be useful ? idk tho
 
 # React + Vite
 
