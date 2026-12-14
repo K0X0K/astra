@@ -19,7 +19,7 @@ Martina -
 Ethan - 
     I was able to build upon my previous experience in development using Node.js and Express, as well as managing application data through SQLite. I was able to learn more and gain a better understanding of how different parts of an application must work together in order to provide a functional system.
 
-Dax - 
+Dax - Through this project, I was able to better understand how web applications work and how the frontend communicates with the backend to fetch and display data. I also gained experience working with databases and connecting different parts of an application. Additionally, I learned how to build and test frontend functionality using a mock server while the actual backend was still being developed.
 
 
 Savanna - 
@@ -34,8 +34,8 @@ Martina - UI Design
 Ethan - Database & Backend Development
     My contribution focused on establishing the initial backend foundations and developing API functionality. A major part of my work involved connecting the server to the database so that orders could be created, stored, retrieved, and displayed within the application. I primarily focused on order management and database communication rather than authentication or QR code functionality
 
-Dax - Database & Backend Development
-
+Dax - Database & frontend Development
+    My main contribution to this project involved database design and frontend functionality. I worked on the dashboard and manifest sections of the application, helping connect the interface with the data needed to display delivery information. Initially, I created a mock server using AI to support the development and testing of these features while the actual backend was still being developed. Once the backend was ready, the mock server files were replaced with the actual server implementation
 
 Savanna - Testing & Documentation
     My primary responsibilities involved manual testing and establishing some automated testing for both the frontend and server. I worked to identify issues and verify application functionality. Following the final integration of the team's code, I also made a few minor adjustments to display components and implemented the ability for drivers to view their own digital manifests. Additionally, I was the one to put together our testing documentation and this summary.
@@ -48,7 +48,7 @@ Ethan -
     AI was not used.
 
 
-Dax - 
+Dax - AI was used initially to build a mock server for the .cjs file to run and for the testing of Dashboard and Manifest part of the project. Also later those server files were replaced with actual backend files. 
 
 
 Savanna - 
