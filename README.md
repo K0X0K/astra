@@ -5,6 +5,7 @@ To download required packages run
 ```
 ## Log in information
 >if you know this add it
+Usertype
 ```bash
     Username
     Password
