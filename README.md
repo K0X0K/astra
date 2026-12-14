@@ -3,6 +3,9 @@ To download required packages run
 ```bash
     npm install
 ```
+>Do this in the root of the project directory
+
+
 ## Log in information
 >if you know this add it
 
@@ -11,7 +14,6 @@ Usertype
     Username
     Password
 ```
->Do this in the root of the project directory
 
 # Testing
 For testing UI stuff run this
