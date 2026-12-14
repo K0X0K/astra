@@ -13,7 +13,7 @@ My contribution to Astra OS focused on improving and testing the user interface.
 
 Ethan - Database & Backend Development
 
-I set early foundations but I most of my work aws API calls and working on connecting the Server with the DB so making orders and displaying them was my main thing but not the log in or qr code.
+I set early foundations but I most of my work was API calls and working on connecting the Server with the DB so making orders and displaying them was my main thing but not the log in or qr code.
 
 Dax - Database & Backend Development
 
