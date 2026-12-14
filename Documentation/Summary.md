@@ -26,7 +26,7 @@ Savanna - Testing & Documentation
 Martina - 
 AI was used as a supporting tool for UI design, frontend code modifcations, and troubleshooting. The suggested changes were reviews and tested to ensure they aligned with the project's requirements
 
-Ethan - AI was not used because I don't like it to think or make decisions for me.
+Ethan - AI was not used.
 
 
 Dax - 
