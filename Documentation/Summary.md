@@ -4,6 +4,7 @@ Martina - I learned how to create responsive interfaces, test and debug applicat
 
 # Technical Decisions & Rationale
 Martina -  We used React, JSX, and CSS to create an interactive, mobile-friendly interface and a mock server to test the frontend while the backend was being developed.
+
 Ethan - We used node, express and better-sqlite3 because I have previous experience with them.
 
 # Summary of Contibution
