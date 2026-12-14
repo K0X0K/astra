@@ -1,6 +1,11 @@
 //To run tests from inside the astra folder, use the command: npm run test-server
 //Full Commnd: npx jest Documentation/Testing/Server_Testing.test.js --runInBand
 
+const {TextEncoder, TextDecoder} = require('util');
+
+global.TextEncoder = TextEncoder;
+global.TextDecoder = TextDecoder;
+
 const fs = require('fs');
 const path = require('path');
 
