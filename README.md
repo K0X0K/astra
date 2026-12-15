@@ -5,26 +5,39 @@ To download required packages run
 ```
 >Do this in the root of the project directory
 
-
-## Log in information
->if you know this add it
-
-Usertype
-```bash
-    Username
-    Password
-```
-
 # Testing
+For the website & database (full functionality) 
+```bash
+    npm run start
+```
 For testing UI stuff run this
 ```bash
     npm run dev
 ```
 For testing backend stuff run this
 ```bash
-    node /server/server.js
+    npm run server
 ```
-For testing both then both commands need to be ran
+For automatic tests on server 
+```bash
+    npm run test-server
+```
+For automatic tests on frontend
+```bash
+    npm run test-frontend
+```
+
+# Login Information
+Manager Login:
+username - manager
+password - Manager123!
+
+Driver Logins:
+username - alex
+password - Driver123!
+
+username - jordan
+password - Driver123!
 
 
 # React + Vite
